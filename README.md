@@ -55,7 +55,7 @@ Run everything locally at `http://127.0.0.1:18100` with zero cloud lock-in. Ever
 
 ### Why MirrorWave vs. Generic AI Video Generators?
 
-| Dimension | Generic AI Video Slop Tools | 🌊 MirrorWave (`M/W`) |
+| Dimension | Generic AI Video Slop Tools | 🌊 MirrorWave |
 | :--- | :--- | :--- |
 | **Visual Identity** | Single generic dark template — every channel looks cloned | **6 radically distinct anti-clone templates** (daylight paper → blueprint) + custom color pickers |
 | **Visual Layout** | Random stock B-roll pasted over text | **Dual-Screen Mirror**: Top/Right Spatial 3D stage × Bottom/Left synced 1080p keynote footage |
