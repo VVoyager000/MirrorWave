@@ -1,0 +1,22 @@
+{
+  "pack_id": "local_gptsovits_v2pro",
+  "display_name": "GPT-SoVITS v2Pro Local GPU Voice Cloning Pack",
+  "approximate_size_gb": 23.8,
+  "bundled_in_core_installer": false,
+  "reason_external": "Requires NVIDIA CUDA GPU (>= 8 GB VRAM) and ~23.8 GB weights; decoupled so CPU/iGPU users can install the ~550 MB core app with zero-cost Edge-TTS.",
+  "hardware_requirements": {
+    "gpu_vendor": "NVIDIA",
+    "min_vram_mb": 8192,
+    "recommended_vram_mb": 12288,
+    "cuda_min": "12.1"
+  },
+  "default_api_url": "http://127.0.0.1:10087",
+  "env_keys": [
+    "OMS_TTS_PROVIDER=local_gptsovits",
+    "OMS_GPTSOVITS_URL=http://127.0.0.1:10087",
+    "OMS_GPTSOVITS_DIR=<path_to_local_gptsovits>",
+    "OMS_GPTSOVITS_REF_AUDIO=<path_to_reference_wav>",
+    "OMS_GPTSOVITS_PROMPT_TEXT=<reference_transcript>"
+  ],
+  "fallback_when_unavailable": "edge_tts"
+}

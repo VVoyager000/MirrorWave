@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MirrorWave · 镜像双屏 AI 视频工厂与一键模板中心</title>
+  <style>
+    :root {
+      --bg: #080d16; --panel: #101827; --panel-2: #172338; --border: rgba(148,163,184,0.18);
+      --text: #f1f5f9; --muted: #94a3b8; --accent: #0ea5e9; --mint: #10b981; --gold: #f59e0b; --red: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: "Segoe UI", "Microsoft YaHei", sans-serif; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 14px 22px; background: var(--panel); border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #0ea5e9, #10b981); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; color: #04101c; letter-spacing: -0.5px; }
+    .brand h1 { margin: 0; font-size: 17px; letter-spacing: 0.3px; }
+    .pill { font-size: 11px; padding: 3px 9px; border-radius: 999px; background: rgba(16,185,129,0.15); color: var(--mint); border: 1px solid rgba(16,185,129,0.35); }
+    .pill.gold { background: rgba(245,158,11,0.15); color: var(--gold); border-color: rgba(245,158,11,0.4); }
+    .pill.red { background: rgba(248,113,113,0.15); color: var(--red); border-color: rgba(248,113,113,0.4); }
+    .pill.sky { background: rgba(14,165,233,0.16); color: #7dd3fc; border-color: rgba(14,165,233,0.4); }
+    .btn { cursor: pointer; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); border-radius: 8px; padding: 7px 13px; font-size: 13px; font-weight: 600; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #04101c; }
+    .btn.gold { background: #d97706; border-color: #f59e0b; color: #fff; }
+    .nav { display: flex; gap: 8px; padding: 12px 22px; background: #0a101d; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    .nav button.active { background: var(--accent); border-color: var(--accent); color: #04101c; }
+    main { max-width: 1280px; margin: 20px auto; padding: 0 20px 60px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+    .card h3 { margin: 0 0 12px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .kpi { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .kpi .k { font-size: 11px; color: var(--muted); }
+    .kpi .v { font-size: 19px; font-weight: 700; margin-top: 4px; }
+    input[type="text"], input[type="password"], select, textarea {
+      width: 100%; background: #070b13; border: 1px solid var(--border); border-radius: 8px;
+      color: var(--text); padding: 8px 10px; font-size: 13px; outline: none;
+    }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    .row-box { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+    .tpl-card { border-radius: 12px; overflow: hidden; border: 2px solid var(--border); background: var(--panel-2); display: flex; flex-direction: column; }
+    .tpl-card.active { border-color: var(--mint); box-shadow: 0 0 0 2px rgba(16,185,129,0.25); }
+    .tpl-preview { height: 118px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
+    .tpl-body { padding: 12px 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .toast { position: fixed; right: 20px; bottom: 20px; background: #101827; border: 1px solid var(--mint); padding: 10px 16px; border-radius: 10px; display: none; z-index: 99; }
+    video, img.preview { max-width: 100%; border-radius: 10px; border: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-mark">M/W</div>
+      <h1>MirrorWave <span style="font-size:12px;color:var(--muted);font-weight:400;">镜像双屏引擎</span></h1>
+      <span class="pill sky" id="hwPill">HARDWARE CHECKING...</span>
+      <span class="pill" id="tplPill">TEMPLATE</span>
+      <span class="pill gold" id="ttsPill">TTS</span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn gold" onclick="runQuickstart()">⚡ 3分钟零门槛 Demo 体验</button>
+      <button class="btn" onclick="refreshState()">刷新</button>
+    </div>
+  </header>
+
+  <div class="nav">
+    <button class="btn" id="nav_templates" onclick="setTab('templates')">🎨 1. 一键模板市场（6套防雷同）</button>
+    <button class="btn" id="nav_curation" onclick="setTab('curation')">📺 2. 选片台（单次确认自动驾驶）</button>
+    <button class="btn" id="nav_episodes" onclick="setTab('episodes')">🎞️ 3. 期次与 6 项发布前 QA 总闸门</button>
+    <button class="btn" id="nav_customize" onclick="setTab('customize')">⚙️ 4. 深度定制中心 & Profile迁移</button>
+    <button class="btn" id="nav_wizard" onclick="setTab('wizard')">🧭 首次向导 & 硬件自检</button>
+  </div>
+
+  <main id="appMain">正在加载 MirrorWave...</main>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const S = { tab: 'templates', health: null, cfg: null, templates: [], activeTemplate: '', episodes: [], activeEp: null, curation: null, sel: new Set() };
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.style.display = 'block';
+      setTimeout(() => el.style.display = 'none', 3600);
+    }
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+    async function refreshState() {
+      const [h, c, t, e] = await Promise.all([
+        fetch('/api/health').then(r => r.json()),
+        fetch('/api/config').then(r => r.json()),
+        fetch('/api/templates').then(r => r.json()),
+        fetch('/api/episodes').then(r => r.json()),
+      ]);
+      S.health = h; S.cfg = c; S.templates = t.templates || []; S.activeTemplate = t.active_template || ''; S.episodes = e.episodes || [];
+      if (!h.setup_completed && S.tab === 'templates') S.tab = 'wizard';
+      const hw = h.hardware || {};
+      document.getElementById('hwPill').textContent = `TIER ${hw.tier} · ${hw.recommended_encoder}`;
+      document.getElementById('tplPill').textContent = `风格: ${S.activeTemplate}`;
+      document.getElementById('ttsPill').textContent = `TTS: ${h.tts_provider}`;
+      render();
+    }
+
+    function setTab(t) { S.tab = t; render(); if (t === 'curation' && !S.curation) scanCuration(); }
+
+    function render() {
+      ['templates','curation','episodes','customize','wizard'].forEach(k => {
+        const b = document.getElementById('nav_' + k);
+        if (b) b.className = 'btn' + (S.tab === k ? ' active' : '');
+      });
+      if (S.tab === 'templates') renderTemplates();
+      else if (S.tab === 'wizard') renderWizard();
+      else if (S.tab === 'curation') renderCuration();
+      else if (S.tab === 'episodes') renderEpisodes();
+      else renderCustomize();
+    }
+
+    function renderTemplates() {
+      const cards = S.templates.map(t => {
+        const vt = t.visual_theme || {};
+        const isAct = t.template_id === S.activeTemplate;
+        return `
+          <div class="tpl-card ${isAct ? 'active' : ''}">
+            <div class="tpl-preview" style="background:linear-gradient(180deg, ${esc(vt.bg_top)}, ${esc(vt.bg_bottom)});color:${esc(vt.text_primary)};">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;background:${esc(vt.accent_primary)};color:${t.mode==='light'?'#fff':'#06101c'};">${esc(t.mode.toUpperCase())}</span>
+                <span style="font-size:11px;opacity:0.8;">${esc(t.name)}</span>
+              </div>
+              <div style="padding:8px 10px;border-radius:8px;background:${esc(vt.card_bg)};border:1px solid ${esc(vt.card_border)};font-size:12px;font-weight:700;">
+                MirrorWave Spatial 3D Card
+              </div>
+              <div style="padding:4px 8px;border-radius:5px;background:${esc(vt.subtitle_bar_bg)};color:${esc(vt.subtitle_text)};font-size:11px;text-align:center;">
+                零劈词语义字幕条预览 · <span style="color:${esc(vt.highlight_word)}">核心词高亮</span>
+              </div>
+            </div>
+            <div class="tpl-body">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                  <strong>${esc(t.name_zh || t.name)}</strong>
+                  ${isAct ? '<span class="pill">当前生效 ✓</span>' : ''}
+                </div>
+                <div style="font-size:12px;color:var(--muted);line-height:1.5;">${esc(t.tagline_zh || t.tagline)}</div>
+                <div style="font-size:11px;color:var(--gold);margin-top:6px;">口吻：${esc((t.writer_tone_hint || '').slice(0, 48))}...</div>
+              </div>
+              <button class="btn ${isAct ? '' : 'primary'}" onclick="applyTemplate('${esc(t.template_id)}')">${isAct ? '重新应用此模板' : '🎨 一键套用此模板'}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const curVt = (S.cfg && S.cfg.config && S.cfg.config.visual_theme) || {};
+      document.getElementById('appMain').innerHTML = `
+        <div class="card">
+          <h3>🎨 一键视觉与口吻模板市场（6 套差异化公版风格 · 彻底避免创作者撞脸）</h3>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:14px;">
+            一键套用将同步切换：Remotion 上/右屏皮肤、FFmpeg 渲染配色、字幕条样式、封面蚀刻底色与 Writer 叙事口吻。套用后仍可在下方用吸色器做二次个性化微调。
+          </div>
+          <div class="grid-3">${cards}</div>
+        </div>
+        <div class="card">
+          <h3>🖌️ 二次自由微调（让你的频道独一无二）</h3>
+          <div class="grid-3">
+            <div class="field"><label>背景主色 (bg_top)</label><input id="vtBg" type="text" value="${esc(curVt.bg_top || '#0F172A')}" /></div>
+            <div class="field"><label>主强调色 (accent_primary)</label><input id="vtAcc" type="text" value="${esc(curVt.accent_primary || '#38BDF8')}" /></div>
+            <div class="field"><label>字幕条底色 (subtitle_bar_bg)</label><input id="vtSub" type="text" value="${esc(curVt.subtitle_bar_bg || '#0369A1')}" /></div>
+          </div>
+          <button class="btn primary" onclick="saveCustomColors()">保存专属自定义配色</button>
+        </div>
+      `;
+    }
+
+    async function applyTemplate(id) {
+      const res = await fetch(`/api/templates/${encodeURIComponent(id)}/apply`, { method: 'POST' });
+      if (!res.ok) { toast('应用失败'); return; }
+      toast(`已一键切换为模板 ${id}，视觉皮肤与口吻已热生效 ✓`);
+      await refreshState();
+    }
+
+    async function saveCustomColors() {
+      const cur = (S.cfg && S.cfg.config && S.cfg.config.visual_theme) || {};
+      const vt = {
+        ...cur,
+        bg_top: document.getElementById('vtBg').value.trim(),
+        accent_primary: document.getElementById('vtAcc').value.trim(),
+        card_border: document.getElementById('vtAcc').value.trim(),
+        subtitle_bar_bg: document.getElementById('vtSub').value.trim(),
+      };
+      await fetch('/api/config', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ updates: { visual_theme: vt } }) });
+      toast('专属自定义配色已持久化至 user_config.yaml ✓');
+      await refreshState();
+    }
+
+    function renderWizard() {
+      const hw = (S.health && S.health.hardware) || {};
+      const prov = (S.cfg && S.cfg.providers) || {};
+      const auto = (S.cfg && S.cfg.config && S.cfg.config.automation) || {};
+      const tplOpts = S.templates.map(t => `<option value="${esc(t.template_id)}" ${t.template_id===S.activeTemplate?'selected':''}>${esc(t.name_zh)} (${esc(t.name)})</option>`).join('');
+      document.getElementById('appMain').innerHTML = `
+        <div class="card">
+          <h3>🧭 MirrorWave 首次初始化向导 & 硬件自适应体检</h3>
+          <div class="grid-3" style="margin-bottom:14px;">
+            <div class="kpi"><div class="k">硬件分档</div><div class="v">Tier ${esc(hw.tier)} (${esc(hw.recommended_encoder)})</div></div>
+            <div class="kpi"><div class="k">显卡 / 内存 / 磁盘</div><div class="v" style="font-size:14px;">${esc(hw.gpu_name || '无独显 CPU')} | ${hw.ram_gb}GB | 空闲 ${hw.free_disk_gb}GB</div></div>
+            <div class="kpi"><div class="k">数据工厂路径</div><div class="v" style="font-size:13px;">${esc(S.health.data_root)}</div></div>
+          </div>
+          <div class="grid-2">
+            <div class="row-box">
+              <div class="field"><label>Step 1 · 选择你的专属初始视觉模板（避免撞脸）</label><select id="wizTpl">${tplOpts}</select></div>
+              <div class="field"><label>Step 2 · LLM 大模型引擎</label>
+                <select id="wizLlm">
+                  <option value="gemini_api" ${prov.llm_provider==='gemini_api'?'selected':''}>Google AI Studio (Gemini)</option>
+                  <option value="vertex_ai" ${prov.llm_provider==='vertex_ai'?'selected':''}>Google Cloud Vertex AI</option>
+                  <option value="openai_compatible" ${prov.llm_provider==='openai_compatible'?'selected':''}>OpenAI / DeepSeek / OpenRouter 兼容</option>
+                  <option value="ollama" ${prov.llm_provider==='ollama'?'selected':''}>本地 Ollama（零费用离线）</option>
+                </select>
+              </div>
+              <div class="field"><label>API Key（留空保持现有，仅存本地 .env）</label><input id="wizKey" type="password" placeholder="AIza... 或 sk-..." /></div>
+            </div>
+            <div class="row-box">
+              <div class="field"><label>Step 3 · TTS 语音引擎</label>
+                <select id="wizTts">
+                  <option value="edge_tts" ${prov.tts_provider==='edge_tts'?'selected':''}>Edge-TTS（零显存免费默认）</option>
+                  <option value="local_gptsovits" ${prov.tts_provider==='local_gptsovits'?'selected':''}>外置 GPU GPT-SoVITS (:10087)</option>
+                  <option value="cloud_fishaudio" ${prov.tts_provider==='cloud_fishaudio'?'selected':''}>FishAudio 云端克隆</option>
+                  <option value="cloud_elevenlabs" ${prov.tts_provider==='cloud_elevenlabs'?'selected':''}>ElevenLabs 云端语音</option>
+                </select>
+              </div>
+              <div class="field"><label>自动化模式</label>
+                <select id="wizMode">
+                  <option value="autopilot" ${auto.mode==='autopilot'?'selected':''}>单次选片确认自动驾驶一条龙（推荐）</option>
+                  <option value="gate2_review" ${auto.mode==='gate2_review'?'selected':''}>保留 Gate 2 人工改稿确认点</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:10px;">
+            <button class="btn primary" onclick="finishWizard()">✅ 完成初始化并进入模板市场</button>
+            <button class="btn gold" onclick="runQuickstart()">⚡ 免配密钥，立刻跑 3 分钟 Quickstart Demo</button>
+          </div>
+          <div id="qsBanner" style="margin-top:10px;font-size:12px;color:var(--mint);"></div>
+        </div>
+      `;
+    }
+
+    async function finishWizard() {
+      const tpl = document.getElementById('wizTpl').value;
+      const llm = document.getElementById('wizLlm').value;
+      const key = document.getElementById('wizKey').value.trim();
+      const tts = document.getElementById('wizTts').value;
+      const mode = document.getElementById('wizMode').value;
+      if (tpl) await fetch(`/api/templates/${encodeURIComponent(tpl)}/apply`, { method: 'POST' });
+      const envBody = { llm_provider: llm, tts_provider: tts };
+      if (llm === 'gemini_api' && key) envBody.gemini_api_key = key;
+      if (llm === 'openai_compatible' && key) envBody.openai_api_key = key;
+      await fetch('/api/config/env', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(envBody) });
+      await fetch('/api/config', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ updates: { setup_completed: true, automation: { mode } } }) });
+      toast('MirrorWave 初始化完成 ✓');
+      S.tab = 'templates';
+      await refreshState();
+    }
+
+    async function runQuickstart() {
+      await fetch('/api/quickstart/run', { method: 'POST' });
+      toast('已按当前模板启动 3 分钟 Quickstart Demo...');
+      pollJob('__quickstart__', () => { S.tab = 'episodes'; refreshState(); });
+    }
+
+    async function pollJob(epId, onDone) {
+      const data = await fetch('/api/jobs/' + encodeURIComponent(epId)).then(r => r.json());
+      const j = (data.jobs || [])[0];
+      if (!j) return;
+      const el = document.getElementById('qsBanner') || document.getElementById('jobStatus');
+      if (el) el.textContent = `[${j.kind}] ${j.status} · ${j.progress || ''}`;
+      if (j.status === 'RUNNING') setTimeout(() => pollJob(epId, onDone), 2000);
+      else { toast(j.status === 'DONE' ? '任务完成 ✓' : '任务异常'); if (onDone) onDone(); }
+    }
+
+    async function scanCuration() {
+      const dirInput = document.getElementById('scanDirInput');
+      const dirs = dirInput && dirInput.value.trim() ? dirInput.value.split(/[;\n]+/).map(s=>s.trim()).filter(Boolean) : [];
+      S.curation = await fetch('/api/curation/scan', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ scan_dirs: dirs }) }).then(r => r.json());
+      S.sel = new Set(); renderCuration();
+    }
+
+    function renderCuration() {
+      const d = S.curation || { scan_dirs: [], candidates: [] };
+      const rows = (d.candidates || []).map(c => `
+        <label class="row-box" style="display:flex;gap:12px;cursor:pointer;">
+          <input type="checkbox" ${S.sel.has(c.md_path)?'checked':''} onchange="if(this.checked) S.sel.add(${JSON.stringify(c.md_path)}); else S.sel.delete(${JSON.stringify(c.md_path)});" />
+          <div style="flex:1;"><strong>#${c.rank} ${esc(c.title)}</strong> <span class="pill gold">${c.viral_weight}分</span> <span class="pill sky">${esc(c.track_label)} · ${esc(c.channel)}</span><div style="font-size:12px;color:var(--muted);margin-top:4px;">${esc(c.key_highlight || c.source_url)}</div></div>
+        </label>
+      `).join('') || '<div style="color:var(--muted);padding:20px;text-align:center;">0-原料层/01-YouTube待选池 暂无待选 MD。</div>';
+      document.getElementById('appMain').innerHTML = `
+        <div class="card">
+          <h3>📺 YouTube 每日选片台（单次确认自动驾驶）</h3>
+          <div style="display:flex;gap:8px;margin-bottom:12px;">
+            <input id="scanDirInput" type="text" value="${esc((d.scan_dirs||[]).join('; '))}" />
+            <button class="btn" onclick="scanCuration()">🔍 扫描</button>
+            <button class="btn primary" onclick="confirmAutopilot()">✅ 确认选定并启动自动驾驶</button>
+          </div>
+          <div id="jobStatus" style="font-size:12px;color:var(--mint);margin-bottom:10px;"></div>
+          ${rows}
+        </div>
+      `;
+    }
+
+    async function confirmAutopilot() {
+      if (S.sel.size === 0) { toast('请至少勾选 1 篇信源'); return; }
+      const all = (S.curation.candidates || []).map(c => c.md_path);
+      const selected = Array.from(S.sel);
+      await fetch('/api/curation/confirm', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ selected_md_paths: selected, unselected_md_paths: all.filter(p => !S.sel.has(p)), run_full_autopilot: true }) });
+      toast('已启动自动驾驶流水线...'); pollJob('__curation__', () => { refreshState(); scanCuration(); });
+    }
+
+    async function loadEp(id) { S.activeEp = await fetch('/api/episodes/' + encodeURIComponent(id)).then(r => r.json()); renderEpisodes(); }
+
+    function renderEpisodes() {
+      const listHtml = S.episodes.map(e => `
+        <div class="row-box" style="cursor:pointer;" onclick="loadEp('${esc(e.episode_id)}')">
+          <strong>${esc(e.title)}</strong>
+          <div style="margin-top:5px;display:flex;gap:6px;">
+            <span class="pill sky">${esc(e.domain_profile)}</span>
+            <span class="pill ${e.qa_status==='PASS'?'':'red'}">QA: ${esc(e.qa_status)}</span>
+          </div>
+        </div>
+      `).join('') || '<div style="color:var(--muted);">暂无期次，可先点顶部「⚡ 3分钟零门槛 Demo 体验」。</div>';
+      let detailHtml = '<div style="color:var(--muted);">选择左侧期次查看 6 项发布前 QA 总闸门报告与成片。</div>';
+      if (S.activeEp) {
+        const ep = S.activeEp.episode, qa = S.activeEp.qa_audit;
+        const qaHtml = qa ? (qa.checks || []).map(c => `<div class="row-box" style="display:flex;justify-content:space-between;"><div><strong>${esc(c.label)}</strong><div style="font-size:12px;color:var(--muted);">${esc(c.detail)}</div></div><span class="pill ${c.passed?'':'red'}">${esc(c.status)}</span></div>`).join('') : '';
+        const vids = (S.activeEp.exports || []).map(v => `<video controls src="${v.url}" style="max-height:360px;margin-top:8px;"></video>`).join('');
+        const covs = (S.activeEp.covers || []).map(c => `<img class="preview" src="${c.url}" style="max-height:200px;margin-top:8px;margin-right:8px;" />`).join('');
+        detailHtml = `<h3>${esc(ep.title)} <span class="pill ${qa&&qa.passed?'':'red'}">${qa&&qa.passed?'6/6 QA PASS':'待审/红灯'}</span></h3><div style="display:flex;gap:8px;margin-bottom:10px;"><button class="btn" onclick="runQa('${esc(ep.episode_id)}')">🛡️ 重跑 6 项 QA</button><button class="btn primary" onclick="runPub('${esc(ep.episode_id)}',false)">📦 生成发布包</button><button class="btn gold" onclick="runPub('${esc(ep.episode_id)}',true)">🚀 插件真实存草稿</button></div>${qaHtml}${vids}<div>${covs}</div>`;
+      }
+      document.getElementById('appMain').innerHTML = `<div class="grid-2"><div class="card"><h3>在制期次</h3>${listHtml}</div><div class="card">${detailHtml}</div></div>`;
+    }
+
+    async function runQa(id) { await fetch(`/api/episodes/${encodeURIComponent(id)}/qa-audit`, { method: 'POST' }); await refreshState(); await loadEp(id); }
+    async function runPub(id, live) {
+      const d = await fetch(`/api/episodes/${encodeURIComponent(id)}/publish`, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ platforms: ['channels','youtube'], mode: 'DRAFT_ONLY', execute_live_plugin: live, require_qa_pass: true, ignore_hours: true }) }).then(r=>r.json());
+      toast(d.status==='BLOCKED_QA_AUDIT' ? ('⛔ QA拦截: '+d.reason) : ('发布状态: '+d.status)); await refreshState(); await loadEp(id);
+    }
+
+    function renderCustomize() {
+      const cfg = (S.cfg && S.cfg.config) || {}, tracks = cfg.tracks || [], prompts = (S.cfg && S.cfg.prompts) || {}, plugins = (S.health && S.health.plugins) || [];
+      document.getElementById('appMain').innerHTML = `
+        <div class="card">
+          <h3>⚙️ MirrorWave 深度定制中心（持久化至 4-系统层/user_config.yaml）</h3>
+          <div class="grid-2">
+            <div>
+              <h4>1. 自定义赛道与车间</h4>
+              ${tracks.map(t => `<div class="row-box"><strong>${esc(t.label)}</strong> (<code>${esc(t.track_id)}</code>) → <code>${esc(t.workshop_folder)}</code></div>`).join('')}
+              <div class="row-box"><div class="grid-3"><input id="ntId" type="text" placeholder="track_id" /><input id="ntLabel" type="text" placeholder="赛道名" /><input id="ntBg" type="text" value="#0A1F44" /></div><button class="btn primary" style="margin-top:8px;" onclick="addTrack()">+ 新增赛道</button></div>
+              <h4>2. 外部插件</h4>
+              ${plugins.map(p => `<div class="row-box">${esc(p.display_name)} <span class="pill ${p.external?'gold':'sky'}">${p.external?'外部插件':'核心内置'}</span></div>`).join('')}
+            </div>
+            <div>
+              <h4>3. 在线编辑 Writer 提示词</h4>
+              <textarea id="prWriter" rows="6">${esc(prompts.writer||'')}</textarea>
+              <button class="btn" style="margin-top:8px;" onclick="savePrompt()">💾 保存提示词</button>
+              <h4 style="margin-top:16px;">4. 脱敏个人配置包迁移（自动剥离所有密钥/Cookie）</h4>
+              <div style="display:flex;gap:10px;align-items:center;"><a class="btn gold" href="/api/config/profile-export" download="mirrorwave_profile.zip" style="text-decoration:none;">📤 导出 mirrorwave_profile.zip</a><input type="file" id="impZip" accept=".zip" onchange="impZip()" /></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function addTrack() {
+      const tid = document.getElementById('ntId').value.trim(), lbl = document.getElementById('ntLabel').value.trim(), bg = document.getElementById('ntBg').value.trim() || '#202020';
+      if (!tid || !lbl) return;
+      const tracks = [...((S.cfg.config && S.cfg.config.tracks) || []), { track_id: tid, label: lbl, workshop_folder: `custom_${tid}_Workshop`, inbox_folder: `pending_${tid}`, asset_folder: `assets_${tid}`, cover_palette_name: 'Custom', cover_bg_top: bg, cover_bg_bottom: '#060A14', brand_hint: lbl, keywords: [tid, lbl] }];
+      await fetch('/api/config', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ updates: { tracks } }) });
+      toast('新增赛道成功 ✓'); await refreshState();
+    }
+    async function savePrompt() { await fetch('/api/config/prompts/writer', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ text: document.getElementById('prWriter').value }) }); toast('提示词已保存 ✓'); }
+    async function impZip() { const inp = document.getElementById('impZip'); if (!inp.files[0]) return; const fd = new FormData(); fd.append('file', inp.files[0]); await fetch('/api/config/profile-import', { method: 'POST', body: fd }); toast('配置包已导入 ✓'); await refreshState(); }
+    refreshState();
+  </script>
+</body>
+</html>

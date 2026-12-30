@@ -1,0 +1,99 @@
+# MirrorWave Starter Profile (100% generic, zero personal secrets)
+profile_version: "1.0"
+setup_completed: false
+language: "zh-CN"
+active_template: "nordic_slate_blue"
+visual_theme:
+  theme_key: "nordic_slate_blue"
+  bg_top: "#0F172A"
+  bg_bottom: "#070D19"
+  card_bg: "#162238"
+  card_border: "#38BDF8"
+  accent_primary: "#38BDF8"
+  accent_secondary: "#94A3B8"
+  text_primary: "#F1F5F9"
+  text_secondary: "#94A3B8"
+  subtitle_bar_bg: "#0369A1"
+  subtitle_text: "#FFFFFF"
+  highlight_word: "#BAE6FD"
+writer_tone_hint: "采用首席架构师的客观复盘口吻，拆透系统瓶颈、吞吐边界、成本曲线与工程取舍。"
+
+automation:
+  mode: "autopilot"            # autopilot (single confirmation) | gate2_review
+  require_qa_gate_pass: true
+  default_publish_mode: "DRAFT_ONLY"
+  render_layouts: ["vertical", "landscape"]
+
+hardware:
+  override_encoder: "auto"     # auto | h264_nvenc | libx264
+  override_concurrency: 0      # 0 = auto from HardwareProfiler
+
+curation:
+  exempt_cover_channels: []
+  source_swap_channels: []
+  weight_formula:
+    overall_multiplier: 4.0
+    hype_multiplier: 3.0
+    domain_multiplier: 2.0
+    freshness_max: 10.0
+
+qa_thresholds:
+  min_linter_score: 80.0
+  max_hard_violations: 0
+  max_subtitle_splits: 0
+  min_video_bitrate_kbps: 1200
+  min_lufs: -17.5
+  max_lufs: -11.5
+  require_cover_yunet_pass: true
+
+tracks:
+  - track_id: "tech_ai"
+    label: "Tech & AI"
+    workshop_folder: "1-TechAI_Workshop"
+    inbox_folder: "02-TechAI_Pending"
+    asset_folder: "01-TechAI"
+    cover_palette_name: "Deep Navy"
+    cover_bg_top: "#0A1F44"
+    cover_bg_bottom: "#061228"
+    brand_hint: "Deep Tech & AI Engineering"
+    keywords: ["ai", "agent", "llm", "gpu", "api", "saas", "chip", "architecture", "软件", "芯片", "大模型", "算力", "科技"]
+  - track_id: "finance_macro"
+    label: "Finance & Macro"
+    workshop_folder: "2-Finance_Workshop"
+    inbox_folder: "03-Finance_Pending"
+    asset_folder: "02-Finance"
+    cover_palette_name: "Forest Slate"
+    cover_bg_top: "#1E2B26"
+    cover_bg_bottom: "#101814"
+    brand_hint: "Markets, Valuation & Macro"
+    keywords: ["macro", "valuation", "ipo", "fed", "rates", "stock", "earnings", "宏观", "估值", "美股", "财报", "投资", "交易"]
+  - track_id: "architecture"
+    label: "Architecture & Design"
+    workshop_folder: "3-Architecture_Workshop"
+    inbox_folder: "04-Architecture_Pending"
+    asset_folder: "03-Architecture"
+    cover_palette_name: "Editorial Charcoal"
+    cover_bg_top: "#202020"
+    cover_bg_bottom: "#101010"
+    brand_hint: "Architecture & Spatial Design"
+    keywords: ["architecture", "interior", "facade", "prefab", "minimalist", "建筑", "室内", "空间", "住宅", "构造"]
+  - track_id: "outdoor"
+    label: "Outdoor & Gear"
+    workshop_folder: "4-Outdoor_Workshop"
+    inbox_folder: "05-Outdoor_Pending"
+    asset_folder: "04-Outdoor"
+    cover_palette_name: "Editorial Charcoal"
+    cover_bg_top: "#202020"
+    cover_bg_bottom: "#101010"
+    brand_hint: "Outdoor Sports & Technical Gear"
+    keywords: ["outdoor", "hiking", "trail", "camping", "gore-tex", "ultralight", "户外", "徒步", "露营", "越野", "冲锋衣"]
+  - track_id: "cognition"
+    label: "Cognition & Essays"
+    workshop_folder: "5-Cognition_Workshop"
+    inbox_folder: "06-Cognition_Pending"
+    asset_folder: "05-Cognition"
+    cover_palette_name: "Editorial Charcoal"
+    cover_bg_top: "#202020"
+    cover_bg_bottom: "#101010"
+    brand_hint: "Mental Models & Strategy"
+    keywords: ["cognition", "strategy", "philosophy", "history", "decision", "认知", "思维", "方法论", "决策", "社会"]

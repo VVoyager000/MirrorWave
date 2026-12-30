@@ -1,0 +1,37 @@
+# Generic pronunciation & mixed-language whitelist (fully customizable in UI)
+english_whitelist:
+  - AI
+  - API
+  - Agent
+  - LLM
+  - GPU
+  - CPU
+  - SaaS
+  - IPO
+  - ETF
+  - CUDA
+  - OpenAI
+  - Anthropic
+  - Claude
+  - Gemini
+  - NVIDIA
+  - Remotion
+  - Python
+
+awkward_translations_to_fix:
+  "人工智能代理": "AI Agent"
+  "应用程序接口": "API"
+  "大型语言模型": "大模型"
+
+tts_pronunciation_hints:
+  "SaaS": "萨斯"
+  "CUDA": "库达"
+  "KPI": "K P I"
+  "ROI": "R O I"
+
+banned_template_phrases:
+  - "核心推演在于"
+  - "极其高超的工程智慧"
+  - "红队纠偏与最小实践路径"
+  - "颠覆性范式转移"
+  - "降维打击的护城河"

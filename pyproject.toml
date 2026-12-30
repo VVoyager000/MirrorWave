@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mirrorwave"
+version = "1.0.0"
+description = "MirrorWave — Code-First Dual-Screen Spatial 3D Video Studio with 6 Anti-Clone One-Click Templates, 6-Point QA Gatekeeper & Hardware-Adaptive Engine"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [{ name = "MirrorWave Contributors" }]
+keywords = ["ai-video", "remotion", "dual-screen", "tts", "subtitle", "spatial-3d", "automation"]
+dependencies = [
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.6.0",
+    "pyyaml>=6.0.2",
+    "jieba>=0.42.1",
+    "typer>=0.12.5",
+    "rich>=13.9.0",
+    "httpx>=0.27.2",
+    "google-genai>=1.0.0",
+    "openai>=1.55.0",
+    "edge-tts>=7.0.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "python-multipart>=0.0.12",
+    "pillow>=11.0.0",
+    "yt-dlp>=2025.1.1",
+    "opencv-python-headless>=4.10.0",
+    "numpy>=2.0.0",
+]
+
+[project.optional-dependencies]
+desktop = [
+    "pystray>=0.19.5",
+    "pyinstaller>=6.10.0",
+]
+playwright = [
+    "playwright>=1.49.0",
+]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.7.0",
+]
+
+[project.scripts]
+mw = "oms.cli:app"
+mirrorwave = "oms.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/oms"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"

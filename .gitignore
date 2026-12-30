@@ -1,0 +1,40 @@
+# Secrets & local env
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*service-account*.json
+private_profile*.zip
+user_config.yaml
+
+# Python / Node / Build
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+*.spec
+node_modules/
+remotion-studio/build/
+remotion-studio/out/
+
+# Runtime media & browser profiles
+*.mp4
+*.mkv
+*.mov
+*.wav
+*.mp3
+*.db
+*.db-wal
+*.db-shm
+profiles/
+_runtime/
+logs/
+.DS_Store
+Thumbs.db
+desktop.ini
