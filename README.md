@@ -5,7 +5,7 @@
 <h3>Code-First Dual-Screen Spatial 3D Video Production Studio</h3>
 
 <p>
-  <strong><code>M ↔ W</code> (Vertical Mirror Inversion)</strong> — Turning high-entropy keynotes &amp; technical talks into structured dual-screen visual clarity:<br />
+  <strong><code></code> (Vertical Mirror Inversion)</strong> — Turning high-entropy keynotes &amp; technical talks into structured dual-screen visual clarity:<br />
   Top/Right Spatial 3D knowledge stage mirrored with Bottom/Left live keynote footage.
 </p>
 
