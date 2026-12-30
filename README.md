@@ -1,4 +1,4 @@
-# 🌊 MirrorWave (`M/W`)
+# 🌊 MirrorWave 
 
 **Code-First Dual-Screen Spatial 3D Video Production Studio — 6 One-Click Visual Templates, 6-Point QA Gatekeeper, Hardware-Adaptive Engine & Modular Plugins.**
 
