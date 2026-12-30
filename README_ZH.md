@@ -1,11 +1,6 @@
+![MirrorWave — 镜像双屏 Spatial 3D AI 视频工厂](docs/assets/hero_banner.png)
+
 <div align="center">
-
-<a href="https://github.com/VVoyager000/MirrorWave">
-  <img src="./docs/assets/hero_banner.png" alt="MirrorWave — 镜像双屏 Spatial 3D AI 视频工厂" width="100%" />
-</a>
-
-<br />
-<br />
 
 <h3>面向严肃创作者的代码级双屏 Spatial 3D 视频生产系统</h3>
 
@@ -46,9 +41,7 @@
 
 市面上的 AI 视频工具往往让所有创作者的视频长得一模一样。**MirrorWave** 内置 **6 套视觉基因与叙事口吻完全迥异的一键模板**（包含亮色瑞士纸媒杂志风），并支持吸色器二次微调与脱敏配置包 `mirrorwave_profile.zip` 分享迁移。
 
-<div align="center">
-  <img src="./docs/assets/templates_gallery.png" alt="MirrorWave 6 套一键防雷同视觉模板全景" width="100%" />
-</div>
+![MirrorWave 6 套一键防雷同视觉模板全景](docs/assets/templates_gallery.png)
 
 > 一键切换同步热生效：Remotion Spatial 3D 舞台皮肤、FFmpeg 渲染配色、零劈词字幕条、版画封面底色与 LLM Writer 叙事口吻（`mw apply-template <模板ID>` 或在本地工作台一键点选）。
 
@@ -58,9 +51,7 @@
 
 完全本地运行（`http://127.0.0.1:18100`），无云端绑定。每一条成片在允许调用任何发布插件前，必须通过 **6 项确定性代码硬核质检**——全绿放行，任意一项红灯强制阻断。
 
-<div align="center">
-  <img src="./docs/assets/workbench_showcase.png" alt="MirrorWave 本地工作台与 6/6 QA 闸门真实截图" width="100%" />
-</div>
+![MirrorWave 本地工作台与 6/6 QA 闸门真实截图](docs/assets/workbench_showcase.png)
 
 ### 为什么不是又一个“AI 拼接营销号工具”？
 
@@ -80,9 +71,7 @@
 
 创作者只需在每日选片台**点选一次确认选题**，后续从 `yt-dlp` 拉取 1080p 原片与原声字幕、多模型撰稿审校、零劈词字幕、混音压制、YuNet 封面校验到 6 项 QA 过闸存草稿，全链路自动闭环。
 
-<div align="center">
-  <img src="./docs/assets/architecture_pipeline.png" alt="MirrorWave 单次确认自动驾驶与 6 项 QA 架构图" width="100%" />
-</div>
+![MirrorWave 单次确认自动驾驶与 6 项 QA 架构图](docs/assets/architecture_pipeline.png)
 
 ---
 

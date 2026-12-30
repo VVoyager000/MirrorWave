@@ -1,11 +1,6 @@
+![MirrorWave — Code-First Dual-Screen Spatial 3D Video Studio](docs/assets/hero_banner.png)
+
 <div align="center">
-
-<a href="https://github.com/VVoyager000/MirrorWave">
-  <img src="./docs/assets/hero_banner.png" alt="MirrorWave — Code-First Dual-Screen Spatial 3D Video Studio" width="100%" />
-</a>
-
-<br />
-<br />
 
 <h3>Code-First Dual-Screen Spatial 3D Video Production Studio</h3>
 
@@ -46,9 +41,7 @@
 
 Most AI video tools make every creator's channel look identical. **MirrorWave** ships with **6 radically distinct visual + narrative templates** (including a bright daylight Swiss paper theme) plus custom color pickers and secret-free `mirrorwave_profile.zip` sharing.
 
-<div align="center">
-  <img src="./docs/assets/templates_gallery.png" alt="MirrorWave 6 Anti-Clone Studio Templates" width="100%" />
-</div>
+![MirrorWave 6 Anti-Clone Studio Templates](docs/assets/templates_gallery.png)
 
 > Switch Remotion Spatial 3D skin, FFmpeg palette, subtitle bar, monochrome etching cover palette, and LLM writer persona in **one click** (`mw apply-template <id>` or inside the local Workbench).
 
@@ -58,9 +51,7 @@ Most AI video tools make every creator's channel look identical. **MirrorWave** 
 
 Run everything locally at `http://127.0.0.1:18100` with zero cloud lock-in. Every episode must pass **6 deterministic code audits** before any publisher plugin is permitted to upload drafts.
 
-<div align="center">
-  <img src="./docs/assets/workbench_showcase.png" alt="MirrorWave Live Local Workbench Screenshots" width="100%" />
-</div>
+![MirrorWave Live Local Workbench Screenshots](docs/assets/workbench_showcase.png)
 
 ### Why MirrorWave vs. Generic AI Video Generators?
 
@@ -80,9 +71,7 @@ Run everything locally at `http://127.0.0.1:18100` with zero cloud lock-in. Ever
 
 Human clicks **once** on the daily YouTube curation board; deterministic code handles download, scripting, zero-split subtitles, audio mastering, Spatial 3D rendering, YuNet cover validation, and 6-point QA gating.
 
-<div align="center">
-  <img src="./docs/assets/architecture_pipeline.png" alt="MirrorWave Single-Confirmation Autopilot & 6-Point QA Architecture" width="100%" />
-</div>
+![MirrorWave Single-Confirmation Autopilot & 6-Point QA Architecture](docs/assets/architecture_pipeline.png)
 
 ---
 
